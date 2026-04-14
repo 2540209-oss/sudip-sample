@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Mall</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🛒 Mall</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#">Categories ▾</a>
+                        <div class="dropdown-content">
+                            <a href="#">Electronics</a>
+                            <a href="#">Fashion</a>
+                            <a href="#">Home</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Deals</a></li>
+                </ul>
+            </nav>
+            <div class="auth">
+                <input type="text" placeholder="Search products...">
+                <button>Login</button>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒 <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Find Great Deals</h1>
+            <p>Millions of products at your fingertips</p>
+            <button>Shop Now</button>
+        </section>
+
+        <section class="products">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="smartphone.png" alt="Smartphone">
+                    <div class="product-info">
+                        <h3>Smartphone</h3>
+                        <p class="price">$299.99</p>
+                        <div class="quantity-control">
+                            <input type="number" min="1" value="1" class="quantity-input">
+                            <button onclick="addToCart('Smartphone', 299.99, this)">Add to Cart</button>
+                        </div>
+                        <div class="rating">★★★★☆</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="earbud.jpg" alt="Wireless Earbuds">
+                    <div class="product-info">
+                        <h3>Wireless Earbuds</h3>
+                        <p class="price">$89.99</p>
+                        <div class="quantity-control">
+                            <input type="number" min="1" value="1" class="quantity-input">
+                            <button onclick="addToCart('Wireless Earbuds', 89.99, this)">Add to Cart</button>
+                        </div>
+                        <div class="rating">★★★☆☆</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="smartwatch.jpg" alt="Smart Watch">
+                    <div class="product-info">
+                        <h3>Smart Watch</h3>
+                        <p class="price">$149.99</p>
+                        <div class="quantity-control">
+                            <input type="number" min="1" value="1" class="quantity-input">
+                            <button onclick="addToCart('Smart Watch', 149.99, this)">Add to Cart</button>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Your Cart</h2>
+            <ul id="cart-items"></ul>
+            <div class="cart-total">
+                <p>Total: $<span id="cart-total">0.00</span></p>
+                <button onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Mall Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
